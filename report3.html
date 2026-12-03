@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文字参照辞典 — GREEN GRID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green:#7CB82F; --green-lt:#A8D45E; --green-bg:#F2F8E8;
+      --red:#D63B3B; --red-lt:#F2A0A0;
+      --dark:#1E2D0E; --mid:#4A6322; --white:#FFFFFF;
+      --serif:'Syne',sans-serif; --sans:'Inter',sans-serif; --mono:'DM Mono',monospace;
+    }
+    body { font-family:var(--sans); background:var(--green-bg); color:var(--dark); min-height:100vh; }
+
+    nav { position:sticky; top:0; z-index:100; background:var(--white); border-bottom:2px solid var(--green);
+          padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:56px; }
+    .nav-logo { font-family:var(--mono); font-size:.85rem; color:var(--green); letter-spacing:.1em; text-decoration:none; }
+    .nav-logo span { color:var(--dark); }
+    nav ul { list-style:none; display:flex; gap:2rem; }
+    nav a { font-family:var(--mono); font-size:.78rem; color:var(--mid); text-decoration:none; letter-spacing:.08em; text-transform:uppercase; transition:color .2s; }
+    nav a:hover { color:var(--green); }
+
+    .page-header { background:var(--white); border-bottom:1px solid rgba(124,184,47,.25); padding:2.8rem 2rem 2rem; }
+    .page-header-inner { max-width:860px; margin:0 auto; }
+    .breadcrumb { font-family:var(--mono); font-size:.68rem; color:var(--mid); margin-bottom:.8rem; }
+    .breadcrumb a { color:var(--green); text-decoration:none; }
+    .page-eyebrow { font-family:var(--mono); font-size:.72rem; letter-spacing:.2em; color:var(--red); text-transform:uppercase; margin-bottom:.5rem; }
+    .page-title { font-family:var(--serif); font-size:2.2rem; font-weight:800; line-height:1; }
+
+    .main { max-width:860px; margin:0 auto; padding:3rem 2rem 6rem; display:flex; flex-direction:column; gap:3rem; }
+    .section-label { font-family:var(--mono); font-size:.7rem; letter-spacing:.22em; color:var(--green); text-transform:uppercase;
+                     margin-bottom:1rem; display:flex; align-items:center; gap:.8rem; }
+    .section-label::after { content:''; flex:1; height:1px; background:rgba(124,184,47,.3); }
+    .card { background:var(--white); border:1.5px solid rgba(124,184,47,.25); border-radius:6px; padding:1.8rem 2rem; }
+
+    .lead { font-size:.92rem; line-height:1.95; color:var(--mid); }
+    .lead strong { color:var(--dark); font-weight:500; }
+    .lead code, .note code, .explain-desc code {
+      font-family:var(--mono); font-size:.82em; background:var(--green-bg);
+      border:1px solid rgba(124,184,47,.3); border-radius:3px; padding:.05em .4em; color:var(--dark);
+    }
+
+    /* コード・結果 */
+    .code-block { background:var(--dark); border-radius:4px; padding:1rem 1.2rem; overflow-x:auto; }
+    .code-block code { font-family:var(--mono); font-size:.78rem; line-height:1.8; color:var(--green-lt); white-space:pre; }
+    .code-block .tg { color:#ffd580; } .code-block .at { color:#82aaff; }
+    .code-block .vl { color:#A8D45E; } .code-block .tx { color:rgba(255,255,255,.85); }
+    .code-block .cm { color:rgba(255,255,255,.35); }
+
+    .compare { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.2rem; }
+    .cmp-box { border:1.5px solid rgba(124,184,47,.25); border-radius:4px; overflow:hidden; }
+    .cmp-head { font-family:var(--mono); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase;
+                padding:.4rem .9rem; color:var(--white); }
+    .cmp-head.ng { background:var(--red); }
+    .cmp-head.ok { background:var(--green); }
+    .cmp-body { padding:.9rem; }
+    .cmp-result { margin-top:.7rem; padding:.7rem .9rem; background:var(--green-bg); border-radius:3px;
+                  font-size:.88rem; color:var(--dark); min-height:2.6rem; }
+    .cmp-result small { display:block; font-family:var(--mono); font-size:.62rem; letter-spacing:.1em; color:var(--mid); margin-bottom:.25rem; }
+
+    /* 辞典テーブル */
+    .dict-card { padding:0; overflow:hidden; }
+    .dict { width:100%; border-collapse:collapse; }
+    .dict thead th { font-family:var(--mono); font-size:.66rem; letter-spacing:.1em; color:var(--mid); font-weight:500;
+                     text-align:left; padding:.8rem 1rem; background:var(--green-bg); border-bottom:2px solid rgba(124,184,47,.3); }
+    .dict td { padding:.7rem 1rem; border-bottom:1px solid rgba(124,184,47,.12); vertical-align:middle; }
+    .dict tr.grp td { font-family:var(--mono); font-size:.68rem; letter-spacing:.18em; color:var(--white);
+                      background:var(--mid); padding:.45rem 1rem; text-transform:uppercase; border-bottom:none; }
+    .c-show { width:110px; font-size:1.3rem; font-family:var(--sans); color:var(--dark); white-space:nowrap; }
+    .c-code { width:120px; }
+    .c-code code { font-family:var(--mono); font-size:.8rem; color:var(--dark); background:var(--white);
+                   border:1px solid rgba(124,184,47,.35); border-radius:3px; padding:.12rem .45rem; white-space:nowrap; }
+    .c-desc { font-size:.82rem; line-height:1.7; color:var(--mid); }
+
+    /* 解説 */
+    .explain-block { margin-bottom:2rem; }
+    .explain-block:last-child { margin-bottom:0; }
+    .explain-title { font-family:var(--serif); font-size:1.05rem; font-weight:700; margin-bottom:.5rem; }
+    .explain-desc { font-size:.88rem; line-height:1.85; color:var(--mid); margin-bottom:.9rem; }
+    .explain-desc strong { color:var(--dark); font-weight:500; }
+    .point-list { display:flex; flex-direction:column; gap:.45rem; margin-top:.8rem; }
+    .point-item { display:flex; align-items:baseline; gap:.7rem; font-size:.86rem; line-height:1.65; }
+    .point-item::before { content:'▸'; color:var(--green); font-size:.7rem; flex-shrink:0; }
+
+    .back-link { font-family:var(--mono); font-size:.75rem; color:var(--mid); text-decoration:none; }
+    .back-link:hover { color:var(--green); }
+    footer { background:var(--dark); color:rgba(255,255,255,.5); text-align:center; padding:2rem;
+             font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; }
+    footer a { color:var(--green-lt); text-decoration:none; }
+
+    @media (max-width:640px) {
+      nav ul { gap:1.2rem; }
+      .card { padding:1.2rem; }
+      .compare { grid-template-columns:1fr; }
+      .c-show { width:70px; } .c-code { width:auto; }
+      .dict td { padding:.6rem .6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">GREEN<span>GRID</span></a>
+  <ul>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="column.html">Column</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <p class="breadcrumb"><a href="column.html">Column</a> › レポート</p>
+    <p class="page-eyebrow">// report 03</p>
+    <h1 class="page-title">文字参照 辞典</h1>
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- ① なぜ必要？ -->
+  <div>
+    <div class="section-label">// なぜ必要？</div>
+    <div class="card">
+      <p class="lead">
+        HTMLでは <code>&lt;</code> と <code>&gt;</code> は<strong>タグを書くための記号</strong>。だから「<code>&lt;p&gt;</code> というタグの説明」を画面に出そうとして、そのまま <code>&lt;p&gt;</code> と書くと、ブラウザは本物のタグだと思って解釈してしまい、文字が表示されない。<br><br>
+        そこで使うのが<strong>文字参照（HTMLエンティティ）</strong>。<code>&amp;lt;</code> のように <strong>&amp; から始めて ; で終わる</strong>書き方で、「特別な文字」を安全に表示できる。
+      </p>
+
+      <div class="compare">
+        <div class="cmp-box">
+          <div class="cmp-head ng">NG：そのまま書く</div>
+          <div class="cmp-body">
+            <div class="code-block"><code><span class="tg">&lt;p&gt;</span><span class="tx">&lt;p&gt;タグは段落を作る</span><span class="tg">&lt;/p&gt;</span></code></div>
+            <div class="cmp-result"><small>表示結果</small><p>タグは段落を作る</p></div>
+          </div>
+        </div>
+        <div class="cmp-box">
+          <div class="cmp-head ok">OK：文字参照で書く</div>
+          <div class="cmp-body">
+            <div class="code-block"><code><span class="tg">&lt;p&gt;</span><span class="tx">&amp;lt;p&amp;gt;タグは段落を作る</span><span class="tg">&lt;/p&gt;</span></code></div>
+            <div class="cmp-result"><small>表示結果</small><p>&lt;p&gt;タグは段落を作る</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 辞典 -->
+  <div>
+    <div class="section-label">// 文字参照一覧</div>
+    <div class="card dict-card">
+      <table class="dict">
+        <thead>
+          <tr><th>表示</th><th>名前で書く</th><th>数値で書く</th><th>説明</th></tr>
+        </thead>
+        <tbody>
+<tr class="grp"><td colspan="4">必ず覚える5文字</td></tr>
+<tr><td class="c-show">&lt;</td><td class="c-code"><code>&amp;lt;</code></td><td class="c-code"><code>&amp;#60;</code></td><td class="c-desc">「小なり」。タグの開始 &lt; と混同されるので、文字として出したいときはこれを使う</td></tr>
+<tr><td class="c-show">&gt;</td><td class="c-code"><code>&amp;gt;</code></td><td class="c-code"><code>&amp;#62;</code></td><td class="c-desc">「大なり」。タグの終わり &gt; を文字として出したいとき</td></tr>
+<tr><td class="c-show">&amp;</td><td class="c-code"><code>&amp;amp;</code></td><td class="c-code"><code>&amp;#38;</code></td><td class="c-desc">&amp; 自身。文字参照の開始記号なので、&amp; を出すときも &amp;amp; と書く</td></tr>
+<tr><td class="c-show">&quot;</td><td class="c-code"><code>&amp;quot;</code></td><td class="c-code"><code>&amp;#34;</code></td><td class="c-desc">ダブルクォート。"…" で囲んだ属性値の中に " を入れたいとき</td></tr>
+<tr><td class="c-show">&#39;</td><td class="c-code"><code>&amp;apos;</code></td><td class="c-code"><code>&amp;#39;</code></td><td class="c-desc">シングルクォート。'…' で囲んだ属性値の中に ' を入れたいとき</td></tr>
+<tr class="grp"><td colspan="4">空白・区切り</td></tr>
+<tr><td class="c-show">A&nbsp;&nbsp;&nbsp;B</td><td class="c-code"><code>&amp;nbsp;</code></td><td class="c-code"><code>&amp;#160;</code></td><td class="c-desc">改行されない空白。ふつうの空白は連続しても1つにまとめられるが、これは詰められない</td></tr>
+<tr><td class="c-show">&hellip;</td><td class="c-code"><code>&amp;hellip;</code></td><td class="c-code"><code>&amp;#8230;</code></td><td class="c-desc">三点リーダー</td></tr>
+<tr><td class="c-show">&mdash;</td><td class="c-code"><code>&amp;mdash;</code></td><td class="c-code"><code>&amp;#8212;</code></td><td class="c-desc">長いダッシュ（全角ダッシュ）</td></tr>
+<tr class="grp"><td colspan="4">記号・マーク</td></tr>
+<tr><td class="c-show">&copy;</td><td class="c-code"><code>&amp;copy;</code></td><td class="c-code"><code>&amp;#169;</code></td><td class="c-desc">コピーライト。フッターの © 2025 に使う</td></tr>
+<tr><td class="c-show">&reg;</td><td class="c-code"><code>&amp;reg;</code></td><td class="c-code"><code>&amp;#174;</code></td><td class="c-desc">登録商標</td></tr>
+<tr><td class="c-show">&trade;</td><td class="c-code"><code>&amp;trade;</code></td><td class="c-code"><code>&amp;#8482;</code></td><td class="c-desc">商標</td></tr>
+<tr><td class="c-show">&times;</td><td class="c-code"><code>&amp;times;</code></td><td class="c-code"><code>&amp;#215;</code></td><td class="c-desc">かける。アルファベットの x ではなく正しい記号</td></tr>
+<tr><td class="c-show">&divide;</td><td class="c-code"><code>&amp;divide;</code></td><td class="c-code"><code>&amp;#247;</code></td><td class="c-desc">わる</td></tr>
+<tr><td class="c-show">&#9733;</td><td class="c-code"><code>（なし）</code></td><td class="c-code"><code>&amp;#9733;</code></td><td class="c-desc">黒い星。名前が無いものは数値で書く</td></tr>
+<tr><td class="c-show">&#9734;</td><td class="c-code"><code>（なし）</code></td><td class="c-code"><code>&amp;#9734;</code></td><td class="c-desc">白い星</td></tr>
+<tr><td class="c-show">&hearts;</td><td class="c-code"><code>&amp;hearts;</code></td><td class="c-code"><code>&amp;#9829;</code></td><td class="c-desc">ハート</td></tr>
+<tr class="grp"><td colspan="4">矢印</td></tr>
+<tr><td class="c-show">&larr;</td><td class="c-code"><code>&amp;larr;</code></td><td class="c-code"><code>&amp;#8592;</code></td><td class="c-desc">左矢印</td></tr>
+<tr><td class="c-show">&rarr;</td><td class="c-code"><code>&amp;rarr;</code></td><td class="c-code"><code>&amp;#8594;</code></td><td class="c-desc">右矢印。「続きを読む →」などに</td></tr>
+<tr><td class="c-show">&uarr;</td><td class="c-code"><code>&amp;uarr;</code></td><td class="c-code"><code>&amp;#8593;</code></td><td class="c-desc">上矢印。「ページトップへ ↑」などに</td></tr>
+<tr><td class="c-show">&darr;</td><td class="c-code"><code>&amp;darr;</code></td><td class="c-code"><code>&amp;#8595;</code></td><td class="c-desc">下矢印</td></tr>
+<tr class="grp"><td colspan="4">通貨</td></tr>
+<tr><td class="c-show">&yen;</td><td class="c-code"><code>&amp;yen;</code></td><td class="c-code"><code>&amp;#165;</code></td><td class="c-desc">円記号</td></tr>
+<tr><td class="c-show">&euro;</td><td class="c-code"><code>&amp;euro;</code></td><td class="c-code"><code>&amp;#8364;</code></td><td class="c-desc">ユーロ</td></tr>
+<tr><td class="c-show">&pound;</td><td class="c-code"><code>&amp;pound;</code></td><td class="c-code"><code>&amp;#163;</code></td><td class="c-desc">ポンド</td></tr>
+<tr><td class="c-show">&cent;</td><td class="c-code"><code>&amp;cent;</code></td><td class="c-code"><code>&amp;#162;</code></td><td class="c-desc">セント</td></tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ③ 解説 -->
+  <div>
+    <div class="section-label">// 書き方のルール</div>
+    <div class="card">
+
+      <div class="explain-block">
+        <h2 class="explain-title">① 2通りの書き方がある</h2>
+        <p class="explain-desc">
+          <strong>名前参照</strong>（<code>&amp;lt;</code>）と<strong>数値参照</strong>（<code>&amp;#60;</code>）のどちらでも同じ文字が出る。名前は覚えやすく、数値はどんな文字にも使える。名前が無い文字（★など）は数値で書く。
+        </p>
+        <div class="code-block"><code><span class="cm">&lt;!-- どれも「&lt;」が表示される --&gt;</span>
+<span class="tg">&lt;p&gt;</span><span class="tx">&amp;lt;</span><span class="tg">&lt;/p&gt;</span>      <span class="cm">&lt;!-- 名前 --&gt;</span>
+<span class="tg">&lt;p&gt;</span><span class="tx">&amp;#60;</span><span class="tg">&lt;/p&gt;</span>     <span class="cm">&lt;!-- 10進数 --&gt;</span>
+<span class="tg">&lt;p&gt;</span><span class="tx">&amp;#x3C;</span><span class="tg">&lt;/p&gt;</span>    <span class="cm">&lt;!-- 16進数（xをつける） --&gt;</span></code></div>
+        <div class="point-list">
+          <div class="point-item"><span>最後の <code>;</code>（セミコロン）を忘れない</span></div>
+          <div class="point-item"><span>数値参照の <code>#</code> の後ろが10進数。16進数のときは <code>#x</code> にする</span></div>
+        </div>
+      </div>
+
+      <div class="explain-block">
+        <h2 class="explain-title">② 本当に必須なのは &lt; &gt; &amp; の3文字</h2>
+        <p class="explain-desc">
+          本文中でこの3つは、そのまま書くとHTMLの構文と衝突する。<strong>コードの解説ページを作るときは、まず全部この書き方に直す</strong>のが基本。<code>&quot;</code> と <code>&apos;</code> は、属性値の中で同じ種類の引用符を使うときに必要になる。
+        </p>
+        <div class="code-block"><code><span class="cm">&lt;!-- 属性値の中に " を入れたい例 --&gt;</span>
+<span class="tg">&lt;img</span> <span class="at">src</span>=<span class="vl">"a.jpg"</span> <span class="at">alt</span>=<span class="vl">"彼は&amp;quot;こんにちは&amp;quot;と言った"</span><span class="tg">&gt;</span></code></div>
+      </div>
+
+      <div class="explain-block">
+        <h2 class="explain-title">③ &amp;nbsp; は「空白を増やす道具」ではない</h2>
+        <p class="explain-desc">
+          ふつうの空白は何個連続して書いても<strong>1つにまとめられる</strong>。<code>&amp;nbsp;</code> なら詰められないので余白代わりに使えるが、レイアウトの調整は本来 <strong>CSSの margin / padding</strong> でやるのがきれい。名前の「nbsp」は <em>non-breaking space</em>（改行されない空白）の略で、「10&nbsp;px」のように単位の途中で折り返されたくないときに向いている。
+        </p>
+        <div class="code-block"><code><span class="tg">&lt;p&gt;</span><span class="tx">A     B</span><span class="tg">&lt;/p&gt;</span>                    <span class="cm">&lt;!-- → A B（1つに圧縮） --&gt;</span>
+<span class="tg">&lt;p&gt;</span><span class="tx">A&amp;nbsp;&amp;nbsp;&amp;nbsp;B</span><span class="tg">&lt;/p&gt;</span>   <span class="cm">&lt;!-- → A   B（3つ分あく） --&gt;</span></code></div>
+      </div>
+
+      <div class="explain-block">
+        <h2 class="explain-title">④ 文字参照を使わなくてもいい場合</h2>
+        <p class="explain-desc">
+          <code>&lt;meta charset="UTF-8"&gt;</code> を書いてあれば、©、→、★ などは<strong>そのままキーボードや辞書登録で入力してもOK</strong>。文字参照は「構文と衝突する文字」と「入力しにくい文字」のための手段と考えると整理しやすい。
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <a href="column.html" class="back-link">← Column に戻る</a>
+</main>
+
+<footer>
+  <p>GREEN GRID &mdash; web design study log &nbsp;|&nbsp; <a href="about.html">about</a></p>
+</footer>
+
+</body>
+</html>
