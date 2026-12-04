@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS辞典 — GREEN GRID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green:#7CB82F; --green-lt:#A8D45E; --green-bg:#F2F8E8;
+      --red:#D63B3B; --red-lt:#F2A0A0;
+      --dark:#1E2D0E; --mid:#4A6322; --white:#FFFFFF;
+      --serif:'Syne',sans-serif; --sans:'Inter',sans-serif; --mono:'DM Mono',monospace;
+    }
+    body { font-family:var(--sans); background:var(--green-bg); color:var(--dark); min-height:100vh; }
+
+    nav { position:sticky; top:0; z-index:100; background:var(--white); border-bottom:2px solid var(--green);
+          padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:56px; }
+    .nav-logo { font-family:var(--mono); font-size:.85rem; color:var(--green); letter-spacing:.1em; text-decoration:none; }
+    .nav-logo span { color:var(--dark); }
+    nav ul { list-style:none; display:flex; gap:2rem; }
+    nav a { font-family:var(--mono); font-size:.78rem; color:var(--mid); text-decoration:none; letter-spacing:.08em; text-transform:uppercase; transition:color .2s; }
+    nav a:hover { color:var(--green); }
+
+    .page-header { background:var(--white); border-bottom:1px solid rgba(124,184,47,.25); padding:2.8rem 2rem 2rem; }
+    .page-header-inner { max-width:860px; margin:0 auto; }
+    .breadcrumb { font-family:var(--mono); font-size:.68rem; color:var(--mid); margin-bottom:.8rem; }
+    .breadcrumb a { color:var(--green); text-decoration:none; }
+    .page-eyebrow { font-family:var(--mono); font-size:.72rem; letter-spacing:.2em; color:var(--red); text-transform:uppercase; margin-bottom:.5rem; }
+    .page-title { font-family:var(--serif); font-size:2.2rem; font-weight:800; line-height:1; }
+
+    .main { max-width:860px; margin:0 auto; padding:3rem 2rem 6rem; display:flex; flex-direction:column; gap:3rem; }
+    .section-label { font-family:var(--mono); font-size:.7rem; letter-spacing:.22em; color:var(--green); text-transform:uppercase;
+                     margin-bottom:1rem; display:flex; align-items:center; gap:.8rem; }
+    .section-label::after { content:''; flex:1; height:1px; background:rgba(124,184,47,.3); }
+    .card { background:var(--white); border:1.5px solid rgba(124,184,47,.25); border-radius:6px; padding:1.8rem 2rem; }
+
+    .lead { font-size:.9rem; line-height:1.9; color:var(--mid); }
+    .lead strong { color:var(--dark); font-weight:500; }
+
+    /* 辞典 */
+    .dict-grid { display:flex; flex-direction:column; }
+    .cat-head { font-family:var(--mono); font-size:.68rem; letter-spacing:.18em; color:var(--white);
+                background:var(--mid); padding:.45rem 1rem; text-transform:uppercase; }
+    .dict-row { display:grid; grid-template-columns:210px 1fr; border-bottom:1px solid rgba(124,184,47,.12); align-items:stretch; }
+    .dict-row:last-child { border-bottom:none; }
+    .dict-tag { padding:.9rem 1rem; background:var(--green-bg); border-right:1px solid rgba(124,184,47,.2);
+                display:flex; flex-direction:column; align-items:flex-start; gap:.3rem; }
+    .dict-tag code { font-family:var(--mono); font-size:.8rem; color:var(--dark); background:var(--white);
+                     border:1px solid rgba(124,184,47,.35); border-radius:3px; padding:.15rem .5rem; word-break:break-all; }
+    .tag-cat { font-family:var(--mono); font-size:.6rem; letter-spacing:.1em; color:var(--green); text-transform:uppercase; }
+    .dict-body { padding:.9rem 1.2rem; min-width:0; }
+    .dict-desc { font-size:.86rem; line-height:1.75; color:var(--mid); margin-bottom:.55rem; }
+    .dict-example { background:var(--dark); border-radius:3px; padding:.6rem .9rem; overflow-x:auto; }
+    .dict-example code { font-family:var(--mono); font-size:.74rem; line-height:1.7; color:var(--green-lt); white-space:pre; }
+    .dict-example .kw { color:var(--red-lt); }
+    .dict-example .pr { color:#fff; }
+    .dict-example .cm { color:rgba(255,255,255,.35); }
+
+    .back-link { font-family:var(--mono); font-size:.75rem; color:var(--mid); text-decoration:none; }
+    .back-link:hover { color:var(--green); }
+    footer { background:var(--dark); color:rgba(255,255,255,.5); text-align:center; padding:2rem;
+             font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; }
+    footer a { color:var(--green-lt); text-decoration:none; }
+
+    @media (max-width:640px) {
+      nav ul { gap:1.2rem; }
+      .card { padding:1.2rem; }
+      .dict-row { grid-template-columns:1fr; }
+      .dict-tag { border-right:none; border-bottom:1px solid rgba(124,184,47,.2); }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">GREEN<span>GRID</span></a>
+  <ul>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="column.html">Column</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <p class="breadcrumb"><a href="column.html">Column</a> › レポート</p>
+    <p class="page-eyebrow">// report 02</p>
+    <h1 class="page-title">CSS 辞典</h1>
+  </div>
+</div>
+
+<main class="main">
+
+  <div>
+    <div class="section-label">// この辞典について</div>
+    <div class="card">
+      <p class="lead">
+        サイト作りでよく使う CSS を<strong>カテゴリ別</strong>にまとめた早引き辞典。左が<strong>プロパティ名</strong>、右が<strong>説明とコード例</strong>。コード例の赤い部分がプロパティ名、緑の部分が値になっている。
+      </p>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-label">// プロパティ一覧</div>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div class="dict-grid">
+        <div class="cat-head">文字</div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">文字</span><code>font-size</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">文字の大きさ。16px がブラウザ標準（1rem）。</p>
+            <div class="dict-example"><code><span class="pr">p {</span>
+  <span class="kw">font-size</span>: 16px;
+  <span class="kw">font-size</span>: 1rem;   <span class="cm">/* 上と同じ大きさ */</span>
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">文字</span><code>font-family</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">フォントの指定。左から順に探し、無ければ次を使う。最後は sans-serif / serif などの総称で保険をかける。</p>
+            <div class="dict-example"><code><span class="pr">body {</span>
+  <span class="kw">font-family</span>: 'Inter', sans-serif;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">文字</span><code>font-weight</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">文字の太さ。400 が標準、700 が太字。</p>
+            <div class="dict-example"><code><span class="pr">h1 {</span>
+  <span class="kw">font-weight</span>: 800;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">文字</span><code>line-height</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">行の高さ（行間）。単位なしの数値にすると文字サイズの倍数になる。日本語の本文は 1.7〜2 くらいが読みやすい。</p>
+            <div class="dict-example"><code><span class="pr">p {</span>
+  <span class="kw">line-height</span>: 1.8;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">文字</span><code>letter-spacing</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">文字と文字の間隔。em で書くと文字サイズに比例する。</p>
+            <div class="dict-example"><code><span class="pr">h1 {</span>
+  <span class="kw">letter-spacing</span>: 0.1em;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">文字</span><code>text-align</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">文字の横位置。left / center / right。</p>
+            <div class="dict-example"><code><span class="pr">h1 {</span>
+  <span class="kw">text-align</span>: center;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">文字</span><code>text-decoration</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">下線など。リンクの下線を消すときは none。</p>
+            <div class="dict-example"><code><span class="pr">a {</span>
+  <span class="kw">text-decoration</span>: none;
+}</code></div>
+          </div>
+        </div>
+        <div class="cat-head">色・背景</div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">色・背景</span><code>color</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">文字の色。#16進数、色名、rgb()、rgba() で書ける。</p>
+            <div class="dict-example"><code><span class="pr">p {</span>
+  <span class="kw">color</span>: #1E2D0E;
+  <span class="kw">color</span>: rgb(30, 45, 14);
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">色・背景</span><code>background</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">背景。色だけでなく画像やグラデーションも指定できる。</p>
+            <div class="dict-example"><code><span class="pr">body {</span>
+  <span class="kw">background</span>: #F2F8E8;
+}
+<span class="pr">.box {</span>
+  <span class="kw">background</span>: linear-gradient(90deg, #7CB82F, #A8D45E);
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">色・背景</span><code>rgba()</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">最後の数字が透明度（0〜1）。薄い背景色や影によく使う。</p>
+            <div class="dict-example"><code><span class="pr">.box {</span>
+  <span class="kw">background</span>: rgba(124, 184, 47, 0.1);
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">色・背景</span><code>opacity</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">要素全体の透明度。中の文字や画像もまとめて薄くなる。</p>
+            <div class="dict-example"><code><span class="pr">img {</span>
+  <span class="kw">opacity</span>: 0.5;
+}</code></div>
+          </div>
+        </div>
+        <div class="cat-head">ボックス</div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">ボックス</span><code>width / height</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">幅と高さ。max-width を使うと「これ以上は広がらない」にできる。</p>
+            <div class="dict-example"><code><span class="pr">.main {</span>
+  <span class="kw">width</span>: 100%;
+  <span class="kw">max-width</span>: 860px;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">ボックス</span><code>margin</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">要素の外側の余白。auto を左右に指定すると中央寄せになる。</p>
+            <div class="dict-example"><code><span class="pr">.main {</span>
+  <span class="kw">margin</span>: 0 auto;      <span class="cm">/* 上下0・左右auto */</span>
+}
+<span class="pr">p {</span>
+  <span class="kw">margin-bottom</span>: 1rem;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">ボックス</span><code>padding</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">要素の内側の余白（枠線と中身の間）。</p>
+            <div class="dict-example"><code><span class="pr">.card {</span>
+  <span class="kw">padding</span>: 1.5rem 2rem;   <span class="cm">/* 上下 左右 */</span>
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">ボックス</span><code>border</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">枠線。太さ・線種・色の順に書く。</p>
+            <div class="dict-example"><code><span class="pr">.card {</span>
+  <span class="kw">border</span>: 1px solid #7CB82F;
+  <span class="kw">border-bottom</span>: 2px dashed #D63B3B;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">ボックス</span><code>border-radius</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">角の丸め。50% にすると正円になる（正方形のとき）。</p>
+            <div class="dict-example"><code>.card   { <span class="kw">border-radius</span>: 6px; }
+.avatar { <span class="kw">border-radius</span>: 50%; }</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">ボックス</span><code>box-sizing</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">width に padding と border を含めるかどうか。border-box にすると計算が楽になるので、全体にかけるのが定番。</p>
+            <div class="dict-example"><code><span class="pr">*, *::before, *::after {</span>
+  <span class="kw">box-sizing</span>: border-box;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">ボックス</span><code>box-shadow</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">影。横ずれ・縦ずれ・ぼかし・色の順。</p>
+            <div class="dict-example"><code><span class="pr">.card {</span>
+  <span class="kw">box-shadow</span>: 0 4px 12px rgba(0, 0, 0, 0.15);
+}</code></div>
+          </div>
+        </div>
+        <div class="cat-head">表示・レイアウト</div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">表示・レイアウト</span><code>display</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">要素の表示方法。block（縦に並ぶ）／inline（文中に並ぶ）／flex／grid／none（非表示）。</p>
+            <div class="dict-example"><code>.menu  { <span class="kw">display</span>: flex; }
+.hidden { <span class="kw">display</span>: none; }</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">表示・レイアウト</span><code>justify-content</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">Flexbox で、主軸（横）方向の並べ方。space-between で両端に振り分けられる。</p>
+            <div class="dict-example"><code><span class="pr">.nav {</span>
+  <span class="kw">display</span>: flex;
+  <span class="kw">justify-content</span>: space-between;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">表示・レイアウト</span><code>align-items</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">Flexbox で、交差軸（縦）方向の揃え方。center で縦中央。</p>
+            <div class="dict-example"><code><span class="pr">.nav {</span>
+  <span class="kw">display</span>: flex;
+  <span class="kw">align-items</span>: center;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">表示・レイアウト</span><code>gap</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">Flex / Grid の子要素同士のすき間。margin を個別に書くより楽。</p>
+            <div class="dict-example"><code><span class="pr">.list {</span>
+  <span class="kw">display</span>: flex;
+  <span class="kw">gap</span>: 1rem;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">表示・レイアウト</span><code>flex-direction / flex-wrap</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">並べる向き（row=横／column=縦）と、はみ出したら折り返すか（wrap）。</p>
+            <div class="dict-example"><code><span class="pr">.list {</span>
+  <span class="kw">display</span>: flex;
+  <span class="kw">flex-direction</span>: column;
+  <span class="kw">flex-wrap</span>: wrap;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">表示・レイアウト</span><code>grid-template-columns</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">Grid の列の数と幅。repeat() と fr を組み合わせるのが基本。</p>
+            <div class="dict-example"><code><span class="pr">.grid {</span>
+  <span class="kw">display</span>: grid;
+  <span class="kw">grid-template-columns</span>: repeat(3, 1fr);
+  <span class="kw">grid-template-columns</span>: repeat(auto-fit, minmax(240px, 1fr));  <span class="cm">/* 自動で折り返す */</span>
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">表示・レイアウト</span><code>position</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">配置の基準。relative（自分の元の位置が基準）／absolute（親が基準）／fixed（画面に固定）／sticky（スクロールで貼りつく）。</p>
+            <div class="dict-example"><code><span class="pr">nav {</span>
+  <span class="kw">position</span>: sticky;
+  <span class="kw">top</span>: 0;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">表示・レイアウト</span><code>z-index</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">重なり順。数字が大きいほど手前。position を指定した要素に効く。</p>
+            <div class="dict-example"><code><span class="pr">nav {</span>
+  <span class="kw">position</span>: sticky;
+  <span class="kw">z-index</span>: 100;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">表示・レイアウト</span><code>overflow</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">はみ出した部分の扱い。hidden（隠す）／auto（必要なときだけスクロール）。</p>
+            <div class="dict-example"><code><span class="pr">pre {</span>
+  <span class="kw">overflow-x</span>: auto;
+}</code></div>
+          </div>
+        </div>
+        <div class="cat-head">動き・操作</div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">動き・操作</span><code>cursor</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">マウスカーソルの形。pointer で指マークになる。</p>
+            <div class="dict-example"><code><span class="pr">button {</span>
+  <span class="kw">cursor</span>: pointer;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">動き・操作</span><code>transition</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">変化をなめらかにする。プロパティ名と時間を指定する。ホバーの色変化などに使う。</p>
+            <div class="dict-example"><code><span class="pr">a {</span>
+  <span class="kw">transition</span>: color 0.2s;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">動き・操作</span><code>transform</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">移動・回転・拡大縮小。レイアウトに影響せず見た目だけ動かせる。</p>
+            <div class="dict-example"><code><span class="pr">.card:hover {</span>
+  <span class="kw">transform</span>: translateY(-2px);
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">動き・操作</span><code>:hover</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">マウスを乗せたときのスタイル。疑似クラスと呼ぶ。</p>
+            <div class="dict-example"><code><span class="pr">a:hover {</span>
+  <span class="kw">color</span>: #7CB82F;
+}</code></div>
+          </div>
+        </div>
+        <div class="cat-head">セレクタ・仕組み</div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">セレクタ・仕組み</span><code>.class / #id</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">class は何度でも使える（.）、id は1ページに1つだけ（#）。普段は class を使う。</p>
+            <div class="dict-example"><code>.card { <span class="kw">padding</span>: 1rem; }
+#top  { <span class="kw">margin</span>: 0; }</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">セレクタ・仕組み</span><code>子孫・子・複数</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">半角スペース＝子孫、&gt; ＝直接の子、カンマ＝まとめて指定。</p>
+            <div class="dict-example"><code>ul li   { <span class="kw">margin</span>: 0; }    <span class="cm">/* ul の中のすべての li */</span>
+ul &gt; li { <span class="kw">margin</span>: 0; }    <span class="cm">/* ul の直接の子だけ */</span>
+h1, h2  { <span class="kw">color</span>: #1E2D0E; } <span class="cm">/* どちらにも */</span></code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">セレクタ・仕組み</span><code>::before / ::after</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">要素の前後に飾りを追加する。content が必須。</p>
+            <div class="dict-example"><code><span class="pr">.label::before {</span>
+  <span class="kw">content</span>: '// ';
+  <span class="kw">color</span>: #7CB82F;
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">セレクタ・仕組み</span><code>var() / --変数</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">カスタムプロパティ（CSS変数）。:root に定義して色などを一元管理する。</p>
+            <div class="dict-example"><code><span class="pr">:root {</span>
+  <span class="kw">--green</span>: #7CB82F;
+}
+<span class="pr">button {</span>
+  <span class="kw">background</span>: var(--green);
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">セレクタ・仕組み</span><code>clamp()</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">最小値・推奨値・最大値の3つを指定して、画面幅に応じて滑らかに変化させる。</p>
+            <div class="dict-example"><code><span class="pr">h1 {</span>
+  <span class="kw">font-size</span>: clamp(2rem, 5vw, 4rem);
+}</code></div>
+          </div>
+        </div>
+        <div class="dict-row">
+          <div class="dict-tag"><span class="tag-cat">セレクタ・仕組み</span><code>@media</code></div>
+          <div class="dict-body">
+            <p class="dict-desc">画面幅などの条件でスタイルを切り替える（レスポンシブ）。</p>
+            <div class="dict-example"><code><span class="pr">@media (<span class="kw">max-width</span>: 640px) {</span>
+  nav ul { <span class="kw">gap</span>: 1rem; }
+}</code></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <a href="column.html" class="back-link">← Column に戻る</a>
+</main>
+
+<footer>
+  <p>GREEN GRID &mdash; web design study log &nbsp;|&nbsp; <a href="about.html">about</a></p>
+</footer>
+
+</body>
+</html>
